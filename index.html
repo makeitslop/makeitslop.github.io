@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OU9P+8WPrbzh8r62Ih7+b9AN10GDq4SDBiWq/APk5OM='; connect-src https://makeitslop-besuche.a-volkmer3310.workers.dev; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Make it Slop – Coming Soon</title>
 <meta name="description" content="Your prompt. Your game. Your slop. – Erfindet mit KI eigene Minispiele und spielt sie gemeinsam. Bald im Browser für 2 bis 6 Spieler.">
@@ -127,6 +127,10 @@ p{margin:0}
 .social a:focus-visible{outline:4px solid #6035c5;outline-offset:6px}
 .social a:active{transform:translateY(2px)}
 @media(max-height:500px){.social{margin-top:16px}.social a{padding:6px 16px;min-height:44px}.logo{font-size:12svh}main{padding-block:12px 18px}}
+details{font:500 14px Fredoka,system-ui,sans-serif;max-width:29rem;margin:22px auto 0;color:#302455}
+summary{cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:3px}
+summary::-webkit-details-marker{display:none}
+details p{background:#fffcf4;border:2px solid #302455;border-radius:16px;padding:12px;margin:10px auto;line-height:1.45}
 </style>
 </head>
 <body>
@@ -147,6 +151,26 @@ p{margin:0}
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2h3.6a5.6 5.6 0 0 0 5.5 5.5v3.7a9.3 9.3 0 0 1-5.5-1.8v6.2A6.6 6.6 0 1 1 10 9v3.8a2.9 2.9 0 1 0 3 2.8Z"/></svg>
 Follow us on TikTok</a>
 </div>
+<details lang="en"><summary>Visitor stats &amp; privacy</summary><p>We count page views and visible tabs once per minute via Cloudflare. The counter stores aggregate counts only, without cookies, visitor IDs or IP addresses. Cloudflare processes network requests. Global Privacy Control and Do Not Track disable counting.</p></details>
 </main>
+<script>(()=>{
+ if(location.origin!=='https://makeitslop.github.io'||!['/','/index.html'].includes(location.pathname)||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||window!==top)return
+ let last=-1, timer
+ function count(){
+  clearTimeout(timer)
+  if(document.visibilityState!=='visible')return
+  const now=Date.now(), minute=Math.floor(now/60000)
+  if(minute>last){
+   const path=last<0?'/view':'/active'
+   last=minute
+   fetch('https://makeitslop-besuche.a-volkmer3310.workers.dev'+path,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',keepalive:true}).catch(()=>{})
+  }
+  timer=setTimeout(count,62000-now%60000)
+ }
+ document.addEventListener('visibilitychange',count)
+ addEventListener('pageshow',count)
+ addEventListener('pagehide',()=>clearTimeout(timer))
+ count()
+})()</script>
 </body>
 </html>
